@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethon Aerospace — Engineering Air Superiority</title>
+    <meta name="description"
+        content="Aethon Aerospace — Next-generation aircraft, defense platforms, and intelligent flight systems designed to secure the future of global airspace.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="plane.css">
+</head>
+
+<body>
+
+    <!-- ===== CUSTOM CURSOR ===== -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- ===== SCANNING LINE EFFECT ===== -->
+    <div class="scan-line"></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" aria-label="Aethon Home">
+                <svg class="logo-icon" width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="currentColor" stroke-width="1.5" fill="none" />
+                    <circle cx="16" cy="16" r="4" stroke="currentColor" stroke-width="1" fill="none" />
+                    <line x1="16" y1="2" x2="16" y2="12" stroke="currentColor" stroke-width="0.5" opacity="0.5" />
+                    <line x1="16" y1="20" x2="16" y2="30" stroke="currentColor" stroke-width="0.5" opacity="0.5" />
+                </svg>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="nav-link active">//Home</a></li>
+                <li><a href="#tech" class="nav-link">//Technology</a></li>
+                <li><a href="#programs" class="nav-link">//Programs</a></li>
+                <li><a href="#systems" class="nav-link">//Systems</a></li>
+                <li><a href="#company" class="nav-link">//Company</a></li>
+            </ul>
+
+            <div class="nav-right">
+                <div class="lang-select">
+                    <span class="lang-label">EN</span>
+                    <svg width="10" height="6" viewBox="0 0 10 6" fill="currentColor">
+                        <path d="M1 1L5 5L9 1" />
+                    </svg>
+                </div>
+                <a href="#contact" class="btn-contact">
+                    <span>Contact us</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M17 7H7M17 7V17" />
+                    </svg>
+                </a>
+                <button class="nav-scroll-hint" aria-label="More">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="13 17 18 12 13 7" />
+                        <polyline points="6 17 11 12 6 7" />
+                    </svg>
+                </button>
+            </div>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="hero">
+        <!-- Grid / Blueprint Background -->
+        <canvas class="hero-grid-canvas" id="gridCanvas"></canvas>
+
+        <div class="hero-container">
+            <div class="hero-left">
+                <div class="hero-tag">
+                    <span class="tag-slash">//</span>ADVANCED AEROSPACE SYSTEMS
+                    <span class="tag-blink">_</span>
+                </div>
+
+                <h1 class="hero-heading" id="heroHeading">
+                    <span class="heading-line">Engineering Air</span>
+                    <span class="heading-line">Superiority</span>
+                </h1>
+
+                <p class="hero-desc">
+                    Next-generation aircraft, defense platforms, and
+                    intelligent flight systems designed to secure the
+                    future of global airspace.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#" class="btn-primary" id="btnDefense">
+                        <span class="btn-text">Defense Solutions</span>
+                        <span class="btn-glitch" aria-hidden="true">Defense Solutions</span>
+                    </a>
+                    <a href="#programs" class="btn-secondary">
+                        <span class="btn-border-anim"></span>
+                        <span class="btn-text">Explore Programs</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="jet-viewport" id="jetViewport">
+                    <!-- Jet image -->
+                    <img class="jet-image" src="jet.png" alt="Fighter jet visualization">
+
+                    <!-- HUD labels -->
+                    <div class="hud-label hud-1" data-parallel="0.02">
+                        <span class="hud-dot"></span>
+                        <div class="hud-content">
+                            <span class="hud-title">Active AESA</span>
+                            <span class="hud-sub">Radar System</span>
+                        </div>
+                    </div>
+                    <div class="hud-label hud-2" data-parallel="0.035">
+                        <span class="hud-dot"></span>
+                        <div class="hud-content">
+                            <span class="hud-title">1,200 mi</span>
+                            <span class="hud-sub">Combat Radius</span>
+                        </div>
+                    </div>
+                    <div class="hud-label hud-3" data-parallel="0.015">
+                        <span class="hud-dot"></span>
+                        <div class="hud-content">
+                            <span class="hud-title">65,000 FT</span>
+                            <span class="hud-sub">Operational Ceiling</span>
+                        </div>
+                    </div>
+                    <div class="hud-label hud-4" data-parallel="0.04">
+                        <span class="hud-dot"></span>
+                        <div class="hud-content">
+                            <span class="hud-title">MACH 2.5</span>
+                            <span class="hud-sub">Maximum Velocity</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar" id="statsBar">
+            <div class="stat-item">
+                <span class="stat-number" data-target="12">0</span>
+                <span class="stat-label">Nations Global Defense<br>Partnerships</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-target="40" data-suffix="+">0</span>
+                <span class="stat-label">Years Aerospace<br>Innovation</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-target="5000" data-suffix="+">0</span>
+                <span class="stat-label">Aircraft Delivered</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number" data-target="24" data-suffix="/7">0</span>
+                <span class="stat-label">Mission Support</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TECHNOLOGY SECTION ===== -->
+    <section class="tech-section" id="tech">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">//01 TECHNOLOGY</span>
+                <h2 class="section-title">Stealth. Speed.<br><span class="text-gradient">Dominance.</span></h2>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card" data-index="01">
+                    <div class="tech-card-glow"></div>
+                    <div class="tech-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1">
+                            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
+                            <line x1="12" y1="22" x2="12" y2="15.5" />
+                            <polyline points="22 8.5 12 15.5 2 8.5" />
+                        </svg>
+                    </div>
+                    <h3>Adaptive Stealth<br>Composites</h3>
+                    <p>Radar-absorbing metamaterials that dynamically adjust electromagnetic signature in real-time
+                        combat scenarios.</p>
+                    <a href="#" class="tech-link">Learn more →</a>
+                </div>
+                <div class="tech-card" data-index="02">
+                    <div class="tech-card-glow"></div>
+                    <div class="tech-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10" />
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path d="M12 2c3 2.5 5 6.8 5 10s-2 7.5-5 10" />
+                        </svg>
+                    </div>
+                    <h3>Neural Flight<br>Control AI</h3>
+                    <p>Machine-learning avionics that predict threats 200ms before human detection, enabling autonomous
+                        evasive maneuvers.</p>
+                    <a href="#" class="tech-link">Learn more →</a>
+                </div>
+                <div class="tech-card" data-index="03">
+                    <div class="tech-card-glow"></div>
+                    <div class="tech-icon">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                        </svg>
+                    </div>
+                    <h3>Hypersonic<br>Propulsion</h3>
+                    <p>Scramjet-hybrid engines capable of sustained Mach 5+ flight with adaptive intake geometry for any
+                        altitude.</p>
+                    <a href="#" class="tech-link">Learn more →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROGRAMS SECTION ===== -->
+    <section class="programs-section" id="programs">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">//02 PROGRAMS</span>
+                <h2 class="section-title">Active <span class="text-gradient">Programs</span></h2>
+            </div>
+            <div class="programs-timeline">
+                <div class="timeline-line"></div>
+                <div class="program-item">
+                    <div class="program-year">2024</div>
+                    <div class="program-dot"></div>
+                    <div class="program-card">
+                        <span class="program-status status-active">● Active</span>
+                        <h3>AX-7 Phantom</h3>
+                        <p>6th-generation air dominance fighter with integrated directed-energy weapons and swarm
+                            coordination capability.</p>
+                        <div class="program-specs">
+                            <span>Mach 2.8</span>
+                            <span>Stealth</span>
+                            <span>AI-Pilot</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-year">2025</div>
+                    <div class="program-dot"></div>
+                    <div class="program-card">
+                        <span class="program-status status-dev">◐ In Development</span>
+                        <h3>SR-X Aurora</h3>
+                        <p>High-altitude reconnaissance platform operating at the edge of space with quantum-encrypted
+                            communications.</p>
+                        <div class="program-specs">
+                            <span>Mach 5+</span>
+                            <span>90,000 FT</span>
+                            <span>Autonomous</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="program-item">
+                    <div class="program-year">2026</div>
+                    <div class="program-dot"></div>
+                    <div class="program-card">
+                        <span class="program-status status-classified">◉ Classified</span>
+                        <h3>Project Nightfall</h3>
+                        <p>Next-generation unmanned combat aerial vehicle with full autonomous mission capability and
+                            neural-link control.</p>
+                        <div class="program-specs">
+                            <span>Classified</span>
+                            <span>Swarm AI</span>
+                            <span>DEW</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT / FOOTER ===== -->
+    <footer class="footer" id="contact">
+        <div class="section-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <svg class="logo-icon" width="40" height="40" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 2L28 9V23L16 30L4 23V9L16 2Z" stroke="currentColor" stroke-width="1.5" />
+                        <circle cx="16" cy="16" r="4" stroke="currentColor" stroke-width="1" />
+                    </svg>
+                    <span class="footer-name">Aethon Aerospace</span>
+                    <p class="footer-tagline">Engineering the future of air dominance through innovation, precision, and
+                        relentless pursuit of excellence.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>//Navigation</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#tech">Technology</a></li>
+                        <li><a href="#programs">Programs</a></li>
+                        <li><a href="#systems">Systems</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>//Programs</h4>
+                    <ul>
+                        <li><a href="#">AX-7 Phantom</a></li>
+                        <li><a href="#">SR-X Aurora</a></li>
+                        <li><a href="#">Project Nightfall</a></li>
+                        <li><a href="#">Legacy Fleet</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>//Contact</h4>
+                    <ul>
+                        <li>classified@aethon.aero</li>
+                        <li>+1 (703) 555-0198</li>
+                        <li>Arlington, VA</li>
+                        <li>United States</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Aethon Aerospace Systems. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Security</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* ===================================================================
+           AETHON AEROSPACE — Interactive Scripts
+           =================================================================== */
+
+        /* ===== Custom Cursor ===== */
+        const dot = document.getElementById('cursorDot');
+        const ring = document.getElementById('cursorRing');
+        let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+        document.addEventListener('mousemove', e => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            dot.style.transform = `translate(${mouseX - 4}px, ${mouseY - 4}px)`;
+        });
+
+        function animateRing() {
+            ringX += (mouseX - ringX) * 0.12;
+            ringY += (mouseY - ringY) * 0.12;
+            ring.style.transform = `translate(${ringX - 18}px, ${ringY - 18}px)`;
+            requestAnimationFrame(animateRing);
+        }
+        animateRing();
+
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+            el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+        });
+
+        /* ===== Mobile Menu ===== */
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        /* ===== Navbar Scroll ===== */
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        /* ===== Hero Grid Canvas (Blueprint Background) ===== */
+        (function drawGrid() {
+            const canvas = document.getElementById('gridCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let w, h;
+
+            function resize() {
+                const hero = document.getElementById('hero');
+                w = canvas.width = hero.offsetWidth;
+                h = canvas.height = hero.offsetHeight;
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, w, h);
+                const gridSize = 60;
+                ctx.strokeStyle = 'rgba(80, 200, 255, 0.04)';
+                ctx.lineWidth = 0.5;
+
+                for (let x = 0; x < w; x += gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(x, 0);
+                    ctx.lineTo(x, h);
+                    ctx.stroke();
+                }
+                for (let y = 0; y < h; y += gridSize) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, y);
+                    ctx.lineTo(w, y);
+                    ctx.stroke();
+                }
+
+                // Blueprint circles
+                ctx.strokeStyle = 'rgba(80, 200, 255, 0.03)';
+                ctx.lineWidth = 0.5;
+                ctx.beginPath();
+                ctx.arc(w * 0.15, h * 0.7, 120, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.arc(w * 0.15, h * 0.7, 80, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Diagonal lines
+                ctx.strokeStyle = 'rgba(80, 200, 255, 0.025)';
+                ctx.beginPath();
+                ctx.moveTo(0, h * 0.4);
+                ctx.lineTo(w * 0.35, h);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(0, h * 0.5);
+                ctx.lineTo(w * 0.25, h);
+                ctx.stroke();
+            }
+
+            resize();
+            draw();
+            window.addEventListener('resize', () => { resize(); draw(); });
+        })();
+
+        /* (Particle jet replaced by static image) */
+
+        /* ===== HUD Labels Parallax ===== */
+        document.addEventListener('mousemove', e => {
+            const labels = document.querySelectorAll('.hud-label');
+            labels.forEach(label => {
+                const speed = parseFloat(label.dataset.parallel) || 0.02;
+                const x = (e.clientX - window.innerWidth / 2) * speed;
+                const y = (e.clientY - window.innerHeight / 2) * speed;
+                label.style.transform = `translate(${x}px, ${y}px)`;
+            });
+        });
+
+        /* ===== Stats Counter Animation ===== */
+        const statsObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const numbers = entry.target.querySelectorAll('.stat-number');
+                    numbers.forEach(num => {
+                        const target = parseInt(num.dataset.target);
+                        const suffix = num.dataset.suffix || '';
+                        let current = 0;
+                        const step = Math.ceil(target / 60);
+                        const interval = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(interval);
+                            }
+                            num.textContent = current.toLocaleString() + suffix;
+                        }, 25);
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        statsObserver.observe(document.getElementById('statsBar'));
+
+        /* ===== Scroll Reveal ===== */
+        const revealObserver = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.tech-card, .program-item, .section-header, .footer-grid').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        /* ===== Hero Heading Letter-by-Letter Reveal ===== */
+        document.querySelectorAll('.heading-line').forEach(line => {
+            const text = line.textContent;
+            line.textContent = '';
+            [...text].forEach((char, i) => {
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.className = 'letter';
+                span.style.animationDelay = `${0.6 + i * 0.04}s`;
+                line.appendChild(span);
+            });
+        });
+
+        /* ===== Smooth Scroll ===== */
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('open');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
